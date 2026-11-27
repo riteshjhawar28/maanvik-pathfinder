@@ -1,29 +1,31 @@
 {
-  "status": "ACTIVE",
-  "initial_sweep_done": true,
-  "candidate_name": "Candidate",
-  "mode": "Text Profile Description",
+  "status": "PENDING_CONFIRM",
+  "initial_sweep_done": false,
+  "candidate_name": "Pooja",
+  "coverage": "Hyderabad",
+  "mode": "Text Description",
   "roles": [
     "QA Automation Engineer",
-    "SDET",
-    "Test Engineer"
+    "Automation Test Engineer",
+    "SDET (Software Development Engineer in Test)"
   ],
   "skills": [
-    "Python",
+    "QA Automation",
     "Playwright",
-    "Selenium",
-    "API Testing",
-    "Agile"
+    "Python",
+    "Automation Testing",
+    "Test Scripting",
+    "End-to-End Test Automation"
   ],
   "target_companies": [
-    "ServiceNow",
-    "Deloitte",
-    "Qualcomm",
-    "Microsoft",
-    "TCS",
-    "Infosys",
-    "Optum",
-    "Wells Fargo"
+    "Amazon Development Center, Hyderabad",
+    "Microsoft IDC, Hyderabad",
+    "Infosys, Hyderabad",
+    "Cognizant, Hyderabad",
+    "Wipro, Hyderabad",
+    "Deloitte, Hyderabad",
+    "Accenture, Hyderabad",
+    "Tech Mahindra, Hyderabad"
   ],
-  "experience": "Not specified"
+  "experience": "4 Years"
 }
