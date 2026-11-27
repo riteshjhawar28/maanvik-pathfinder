@@ -1,0 +1,29 @@
+{
+  "status": "ACTIVE",
+  "initial_sweep_done": true,
+  "candidate_name": "Candidate",
+  "mode": "Text Profile Description",
+  "roles": [
+    "QA Automation Engineer",
+    "SDET",
+    "Test Engineer"
+  ],
+  "skills": [
+    "Python",
+    "Playwright",
+    "Selenium",
+    "API Testing",
+    "Agile"
+  ],
+  "target_companies": [
+    "ServiceNow",
+    "Deloitte",
+    "Qualcomm",
+    "Microsoft",
+    "TCS",
+    "Infosys",
+    "Optum",
+    "Wells Fargo"
+  ],
+  "experience": "Not specified"
+}
