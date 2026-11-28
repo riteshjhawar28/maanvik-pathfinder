@@ -1,3 +1,7 @@
 ﻿.env
 __pycache__/
 *.pyc
+
+active_profile.json
+seen_jobs.json
+tg_offset.json
