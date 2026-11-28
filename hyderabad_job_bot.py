@@ -558,6 +558,7 @@ def run_full_job_scan(profile: dict, force_deep_sweep: bool = False):
 # ================= CLOUD SYNC ENGINE (GITHUB ACTIONS) =================
 
 def process_cloud_sync():
+    return  # Handled instantly by Cloudflare Worker webhook
     """Processes unread Telegram updates, edits, confirmations, resumes & runs scheduled scan."""
     state = load_json(OFFSET_FILE, {"last_update_id": 0})
     offset = state.get("last_update_id", 0)
@@ -941,6 +942,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
