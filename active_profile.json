@@ -2,5 +2,7 @@
   "chat_id": "8693135280",
   "status": "PENDING_CONFIRMATION",
   "initial_sweep_done": false,
-  "editing_field": "roles"
+  "roles": [
+    "QA or SDET"
+  ]
 }
