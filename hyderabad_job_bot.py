@@ -573,10 +573,16 @@ def process_cloud_sync():
     updates = resp.get("result", [])
     force_sweep_now = False
 
+    now_ts = int(time.time())
     for upd in updates:
         uid = upd["update_id"]
         if uid > offset:
             offset = uid
+
+        # Ignore stale updates older than 20 mins (prevents old button/message replays)
+        msg_obj = upd.get("message") or upd.get("callback_query", {}).get("message") or {}
+        if msg_obj.get("date") and (now_ts - msg_obj["date"] > 1200):
+            continue
 
         # Handle Inline Button Clicks
         if "callback_query" in upd:
@@ -689,6 +695,11 @@ def process_cloud_sync():
                 )
             else:
                 send_telegram_direct("No profile configured yet.")
+        elif lower in ("/clear", "clear", "clear chat", "clear the chat", "reset", "/reset"):
+            for fpath in (PROFILE_FILE, SEEN_FILE):
+                if os.path.exists(fpath):
+                    os.remove(fpath)
+            send_telegram_direct("<b>Profile &amp; job history cleared!</b>\nSend a new candidate description or upload a <code>.pdf</code>/<code>.docx</code> resume anytime.")
         elif lower == "/stop" or (len(text) <= 45 and any(ph in lower for ph in STOP_PHRASES)):
             if p:
                 p["status"] = "STOPPED"
@@ -908,4 +919,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
