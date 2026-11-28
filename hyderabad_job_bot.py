@@ -281,17 +281,20 @@ def extract_pdf_snippet(text: str, coverage: str) -> str:
     return "..." + clean[start:end].strip() + "..."
 
 
-def send_telegram_direct(html_text: str, reply_markup: dict = None):
+def send_telegram_direct(html_text: str, reply_markup: dict = None, target_chat_id: str = None):
+    p = get_active_profile() or {}
+    cid = str(target_chat_id or p.get("chat_id") or TELEGRAM_CHAT_ID)
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
+        "chat_id": cid,
         "text": html_text,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }
     if reply_markup:
         payload["reply_markup"] = json.dumps(reply_markup)
-    requests.post(url, data=payload, timeout=10)
+    r = requests.post(url, data=payload, timeout=10)
+    print(f"Telegram send to {cid}: {r.status_code} {r.text[:120]}")
 
 
 def url_button(label: str, url: str) -> dict:
@@ -654,7 +657,7 @@ def process_cloud_sync():
                 fbytes = requests.get(f"https://api.telegram.org/file/bot{TELEGRAM_TOKEN}/{fpath}", timeout=20).content
                 raw_text = extract_resume_text(fbytes, fname)
                 if len(raw_text.strip()) >= 50:
-                    parsed = parse_profile_with_ai(raw_text, f"Resume ({fname})")
+                    parsed = parse_profile_with_ai(raw_text, f"Resume ({fname})"); parsed["chat_id"] = str(msg.get("chat", {}).get("id", TELEGRAM_CHAT_ID))
                     save_json(PROFILE_FILE, parsed)
                     prev, mk = build_confirmation_dict(parsed)
                     send_telegram_direct(prev, mk)
@@ -710,7 +713,7 @@ def process_cloud_sync():
             prev, mk = build_confirmation_dict(p)
             send_telegram_direct(f"Updated <b>{field}</b>!\n\n{prev}", mk)
         elif not text.startswith("/") and len(text) > 12:
-            parsed = parse_profile_with_ai(text, "Text Description")
+            parsed = parse_profile_with_ai(text, "Text Description"); parsed["chat_id"] = str(msg.get("chat", {}).get("id", TELEGRAM_CHAT_ID))
             save_json(PROFILE_FILE, parsed)
             prev, mk = build_confirmation_dict(parsed)
             send_telegram_direct(prev, mk)
@@ -905,3 +908,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
