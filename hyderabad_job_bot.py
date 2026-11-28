@@ -167,8 +167,10 @@ def parse_profile_with_ai(raw_text: str, source_mode: str) -> dict:
     prompt = f"""
     Read the candidate description or resume below and extract an accurate, domain-specific job search profile.
     CRITICAL RULES:
-    - NEVER invent IT/Software skills (like Python, Java, QA) unless explicitly mentioned in the input!
-    - Extract realistic roles, domain-matched skills/subjects, and 6-8 real organizations/colleges/companies in that coverage area that hire for this exact field.
+    - Extract "candidate_name" ONLY from the exact name written in the input (e.g. if input says "ABC Guy", return "ABC Guy" - NEVER alter letters or invent names like "ABCDFG").
+    - Extract "experience" ONLY from the exact years written in the input (e.g. if input says "6 year", return "6 Years" - NEVER change it to "4 Years").
+    - Extract "skills" ONLY from skills/tools explicitly mentioned in the input (do NOT add Playwright or Python unless written in the input).
+    - Extract 3 realistic job titles for "roles" and 6 real organizations in that coverage area for "target_companies".
     - If location is not explicitly stated, default "coverage" to "Hyderabad".
 
     Input:
@@ -695,6 +697,26 @@ def process_cloud_sync():
                 )
             else:
                 send_telegram_direct("No profile configured yet.")
+        elif p and re.match(r"^(name|candidate|coverage|location|roles|skills|orgs|companies|exp|experience)\s*[:=]\s*.+", text, re.IGNORECASE):
+            key_raw, val_raw = re.split(r"\s*[:=]\s*", text, maxsplit=1)
+            k = key_raw.lower().strip()
+            v = val_raw.strip()
+            field_map = {
+                "name": "candidate_name", "candidate": "candidate_name",
+                "coverage": "coverage", "location": "coverage",
+                "roles": "roles", "skills": "skills",
+                "orgs": "target_companies", "companies": "target_companies",
+                "exp": "experience", "experience": "experience",
+            }
+            target_field = field_map[k]
+            if target_field in ("roles", "skills", "target_companies"):
+                p[target_field] = [x.strip() for x in v.split(",") if x.strip()][:8]
+            else:
+                p[target_field] = v
+            p.pop("editing_field", None)
+            save_json(PROFILE_FILE, p)
+            prev, mk = build_confirmation_dict(p)
+            send_telegram_direct(f"Updated <b>{target_field}</b>!\n\n{prev}", mk)
         elif lower in ("/clear", "clear", "clear chat", "clear the chat", "reset", "/reset"):
             for fpath in (PROFILE_FILE, SEEN_FILE):
                 if os.path.exists(fpath):
@@ -919,5 +941,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
