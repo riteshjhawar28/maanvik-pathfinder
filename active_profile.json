@@ -1,0 +1,31 @@
+{
+  "status": "PENDING_CONFIRM",
+  "initial_sweep_done": false,
+  "candidate_name": "ABCDFG",
+  "coverage": "Hyderabad",
+  "mode": "Text Description",
+  "roles": [
+    "QA Automation Engineer",
+    "QA Automation Tester",
+    "Automation QA Engineer"
+  ],
+  "skills": [
+    "QA Automation",
+    "Playwright",
+    "Python",
+    "QA",
+    "Automation"
+  ],
+  "target_companies": [
+    "Infosys",
+    "Tata Consultancy Services",
+    "Wipro",
+    "Cognizant",
+    "Accenture",
+    "Capgemini",
+    "Deloitte",
+    "Sutherland Global Services"
+  ],
+  "experience": "4 Years",
+  "chat_id": "8693135280"
+}
