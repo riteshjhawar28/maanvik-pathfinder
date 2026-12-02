@@ -3,5 +3,7 @@
   "status": "PENDING_CONFIRMATION",
   "initial_sweep_done": false,
   "coverage": "Hyderabad",
-  "editing_field": "skills"
+  "skills": [
+    "Analytical R & D"
+  ]
 }
